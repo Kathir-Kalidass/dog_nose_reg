@@ -5,6 +5,7 @@ FastAPI service for dog registration, nose-image uploads, lost-dog reports, and 
 ## Run locally
 
 Requires Python 3.11 or newer and [uv](https://docs.astral.sh/uv/).
+The API has been verified locally with CPython 3.15.2; `uv sync --extra dev` creates or syncs `.venv` and installs the runtime, test, and lint dependencies.
 
 ```bash
 cd apps/api
