@@ -33,3 +33,49 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# React Native / Expo
+node_modules/
+.expo/
+android/app/build/
+ios/Pods/
+ios/build/
+.env
+.env.*
+!.env.example
+
+# Local datasets and downloaded archives
+/dataset/
+/datasets/
+/data/
+*:Zone.Identifier
+
+# Local model weights, vector indexes, and training outputs
+/models/
+/artifacts/
+/outputs/
+/logs/
+/runs/
+/ml/models/
+/ml/weights/
+/ml/checkpoints/
+/ml/runs/
+/ml/features/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.faiss
+*.npy
+*.npz
+
+# External research papers kept locally; retain project submissions in docs/
+/docs/114-Dognose-printrecognitionbasedontheshapeandspatialfeaturesofscales (1).pdf
+/docs/Advancing_Pet_Biometric_Identification_A_State-of-the-Art_Unified_Framework_for_Dogs_and_Cats.pdf
+/docs/BAse_paper.pdf
+/docs/Biometric recognition of dogs by their nose-print with prior breed classification using neural networks.pdf
+/docs/CSE_Volume 4_Issue 2_Pages 259-268.pdf
+/docs/Dog_Nose-Print_Identification_Using_Deep_Neural_Networks.pdf
+/docs/Dog_Noseprint_Identification_Algorithm.pdf
+/docs/CSE_Team_Synopsis_Review0_Final.docx
