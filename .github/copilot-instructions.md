@@ -1,6 +1,6 @@
 # Repository Status
 
-This is a monorepo. The Expo/React Native mobile app is in `apps/mobile/`; `apps/api/` and `apps/web/` define the backend and future website boundaries. ML training and evaluation belong in `ml/`. The API, website, and model pipeline are not implemented yet. Local dataset archives are under `dataset/` and intentionally ignored by Git.
+This is a monorepo. The Expo/React Native mobile app is in `apps/mobile/`; `apps/api/` contains the FastAPI registration and lost-dog reporting foundation, while `apps/web/` is the future website boundary. ML training and evaluation belong in `ml/`. Recognition inference and the website are not implemented yet. Local dataset archives are under `dataset/` and intentionally ignored by Git.
 
 # Planned System
 

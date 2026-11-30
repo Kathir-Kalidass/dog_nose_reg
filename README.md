@@ -19,4 +19,4 @@ npm run mobile:start
 
 The mobile app is versioned independently in `apps/mobile/app.json`. Use `npm run mobile:lint` and `npm run mobile:typecheck` before committing app changes.
 
-The recognition backend/model are not implemented yet. Until a trained model and validated threshold are connected, the app must not claim a dog identity.
+The API now supports dog registration, nose-image uploads, lost-dog reports, and sightings. Recognition inference is not implemented yet: search and verification return an unavailable response until a trained model and validated threshold are connected. The API currently has no authentication and must not be exposed publicly with real owner or biometric data.

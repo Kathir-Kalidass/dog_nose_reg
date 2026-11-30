@@ -36,6 +36,10 @@ google-services.json
 
 # React Native / Expo
 node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
 .expo/
 android/app/build/
 ios/Pods/
@@ -51,6 +55,7 @@ ios/build/
 /dataset/
 /datasets/
 /data/
+apps/api/data/
 *:Zone.Identifier
 
 # Local model weights, vector indexes, and training outputs
