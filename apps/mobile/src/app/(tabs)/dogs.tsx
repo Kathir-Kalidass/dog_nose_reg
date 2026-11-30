@@ -54,7 +54,7 @@ export default function DogsScreen() {
                   {dog.breed || 'Breed not set'}
                   {dog.age ? ` · ${dog.age} yrs` : ''}
                 </Text>
-                <Text style={styles.pending}>Profile saved locally</Text>
+                <Text style={styles.pending}>In this app session</Text>
               </View>
               <ArrowRight color={colors.muted} size={18} />
             </View>

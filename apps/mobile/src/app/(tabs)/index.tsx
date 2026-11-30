@@ -1,7 +1,8 @@
 import {
   ArrowRight,
   Camera,
-  CircleHelp,
+  Check,
+  ChevronRight,
   PawPrint,
   Plus,
   ShieldCheck,
@@ -10,6 +11,7 @@ import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { PrimaryButton } from '../../components/PrimaryButton';
+import { NoseprintArtwork } from '../../components/NoseprintArtwork';
 import { Screen } from '../../components/Screen';
 import { SectionTitle } from '../../components/SectionTitle';
 import { useDogStore } from '../../store/dogStore';
@@ -35,83 +37,120 @@ export default function DashboardScreen() {
         </View>
       </View>
 
-      <Text style={styles.eyebrow}>YOUR CANINE IDENTITY HUB</Text>
-      <Text style={styles.heading}>Every nose{'\n'}has a story.</Text>
+      <View style={styles.welcomeRow}>
+        <View style={styles.welcomeCopy}>
+          <Text style={styles.eyebrow}>YOUR DOG’S HOME BASE</Text>
+          <Text style={styles.heading}>A little more{'\n'}peace of mind.</Text>
+        </View>
+        <View style={styles.avatar}>
+          <Text style={styles.avatarText}>Y</Text>
+          <View style={styles.onlineDot} />
+        </View>
+      </View>
       <Text style={styles.intro}>
-        Register, protect, and find the dogs who make life better.
+        Keep your dog’s nose-print and important details together, all in one
+        place.
       </Text>
 
       <View style={styles.heroCard}>
-        <View style={styles.heroIcon}>
-          <ScanLineIcon />
+        <View style={styles.heroArtwork}>
+          <View style={styles.artHalo} />
+          <NoseprintArtwork size={112} />
+          <View style={styles.artSparkle}>
+            <Check color={colors.forest} size={12} strokeWidth={3} />
+          </View>
         </View>
-        <Text style={styles.heroTitle}>A nose-print is one of a kind.</Text>
-        <Text style={styles.heroCopy}>
-          Take a clear photo to start a registration or search.
-        </Text>
-        <PrimaryButton
-          label="Scan a nose print"
-          icon={<Camera color={colors.ink} size={18} />}
-          onPress={() => router.push('/(tabs)/scan')}
-        />
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => router.push('/(tabs)/scan')}
-          style={styles.learnMore}
-        >
-          <CircleHelp color="#C9D9CF" size={15} />
-          <Text style={styles.learnMoreText}>How nose-print matching works</Text>
-          <ArrowRight color="#C9D9CF" size={15} />
-        </Pressable>
+        <View style={styles.heroText}>
+          <View style={styles.heroKicker}>
+            <View style={styles.liveDot} />
+            <Text style={styles.heroKickerText}>YOUR DOG’S DIGITAL PROFILE</Text>
+          </View>
+          <Text style={styles.heroTitle}>Every nose tells a story.</Text>
+          <Text style={styles.heroCopy}>
+            Start with a clear nose-print photo. You can add the rest as you go.
+          </Text>
+          <PrimaryButton
+            label="Capture a nose-print"
+            icon={<Camera color={colors.ink} size={18} />}
+            onPress={() => router.push('/(tabs)/scan')}
+          />
+        </View>
       </View>
 
-      <SectionTitle title="Your overview" />
+      <View style={styles.sectionHeading}>
+        <SectionTitle title="Your little corner" />
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push('/(tabs)/dogs')}
+          style={styles.viewAll}
+        >
+          <Text style={styles.viewAllText}>See all</Text>
+          <ChevronRight color={colors.greenDark} size={15} />
+        </Pressable>
+      </View>
       <View style={styles.statRow}>
         <View style={styles.statCard}>
           <View style={[styles.statIcon, { backgroundColor: colors.softGreen }]}>
             <PawPrint color={colors.greenDark} size={17} />
           </View>
           <Text style={styles.statValue}>{dogs.length}</Text>
-          <Text style={styles.statLabel}>Registered dogs</Text>
+          <Text style={styles.statLabel}>Dog profiles</Text>
+          <View style={styles.statFoot}>
+            <Text style={styles.statFootText}>
+              {dogs.length === 0 ? 'Ready when you are' : 'In this app session'}
+            </Text>
+          </View>
         </View>
         <View style={styles.statCard}>
           <View style={[styles.statIcon, { backgroundColor: colors.softOrange }]}>
             <ShieldCheck color="#A76036" size={17} />
           </View>
           <Text style={styles.statValue}>{lostReports.length}</Text>
-          <Text style={styles.statLabel}>Active lost reports</Text>
+          <Text style={styles.statLabel}>Lost-dog reports</Text>
+          <View style={styles.statFoot}>
+            <Text style={[styles.statFootText, styles.statFootWarm]}>
+              {lostReports.length === 0 ? 'Hope you never need one' : 'Local only'}
+            </Text>
+          </View>
         </View>
       </View>
 
-      <SectionTitle title="Quick actions" />
-      <Pressable
-        accessibilityRole="button"
-        onPress={() => router.push('/register')}
-        style={styles.actionRow}
-      >
+      <SectionTitle title="A good place to start" />
+      <View style={styles.actionCard}>
         <View style={styles.actionIcon}>
           <Plus color={colors.forest} size={19} />
         </View>
         <View style={styles.actionCopy}>
-          <Text style={styles.actionTitle}>Register a new dog</Text>
-          <Text style={styles.actionSubtitle}>Add details and a nose photo</Text>
+          <Text style={styles.actionEyebrow}>STEP 01 · YOUR REGISTRY</Text>
+          <Text style={styles.actionTitle}>Create a profile for your dog</Text>
+          <Text style={styles.actionSubtitle}>
+            Save their details and a nose-print photo.
+          </Text>
         </View>
-        <ArrowRight color={colors.muted} size={18} />
-      </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Register a new dog"
+          onPress={() => router.push('/register')}
+          style={styles.actionButton}
+        >
+          <ArrowRight color={colors.forest} size={18} />
+        </Pressable>
+      </View>
 
       <View style={styles.notice}>
-        <Text style={styles.noticeTitle}>Prototype status</Text>
-        <Text style={styles.noticeCopy}>
-          Profiles are stored only in this app session. Identity matching will
-          appear after the API and validated model are connected.
-        </Text>
+        <View style={styles.noticeIcon}>
+          <ShieldCheck color={colors.greenDark} size={17} />
+        </View>
+        <View style={styles.noticeText}>
+          <Text style={styles.noticeTitle}>Thoughtful by design</Text>
+          <Text style={styles.noticeCopy}>
+            Profiles stay in this app session and are not synced or backed up.
+            Nose-print matching needs a validated model first.
+          </Text>
+        </View>
       </View>
     </Screen>
   );
-}
-
-function ScanLineIcon() {
-  return <Camera color={colors.green} size={22} />;
 }
 
 const styles = StyleSheet.create({
@@ -158,6 +197,14 @@ const styles = StyleSheet.create({
     fontWeight: '900',
     letterSpacing: 1,
   },
+  welcomeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  welcomeCopy: {
+    flex: 1,
+  },
   eyebrow: {
     color: colors.greenDark,
     fontSize: 10,
@@ -166,59 +213,133 @@ const styles = StyleSheet.create({
   },
   heading: {
     color: colors.ink,
-    fontSize: 38,
-    lineHeight: 41,
+    fontSize: 35,
+    lineHeight: 38,
     fontWeight: '900',
     letterSpacing: -1.5,
     marginTop: 9,
+  },
+  avatar: {
+    width: 48,
+    height: 48,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.softGreen,
+    borderWidth: 1,
+    borderColor: '#DEE8D6',
+    marginLeft: 12,
+  },
+  avatarText: {
+    color: colors.forest,
+    fontSize: 18,
+    fontWeight: '800',
+  },
+  onlineDot: {
+    position: 'absolute',
+    right: -1,
+    bottom: -1,
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: colors.green,
+    borderColor: colors.background,
+    borderWidth: 2,
   },
   intro: {
     color: colors.muted,
     fontSize: 15,
     lineHeight: 22,
-    marginTop: 9,
-    marginBottom: 24,
+    marginTop: 10,
+    marginBottom: 22,
     maxWidth: 280,
   },
   heroCard: {
     backgroundColor: colors.forest,
-    borderRadius: 28,
-    padding: 21,
-    marginBottom: 28,
+    borderRadius: 27,
+    padding: 19,
+    marginBottom: 26,
+    overflow: 'hidden',
   },
-  heroIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 15,
+  heroArtwork: {
+    height: 104,
+    borderRadius: 20,
     backgroundColor: colors.forestLight,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 18,
+    overflow: 'hidden',
   },
-  heroTitle: {
-    color: colors.surface,
-    fontSize: 21,
-    fontWeight: '800',
-    letterSpacing: -0.4,
+  artHalo: {
+    position: 'absolute',
+    width: 150,
+    height: 150,
+    borderRadius: 75,
+    backgroundColor: '#2D5743',
+    top: 33,
   },
-  heroCopy: {
-    color: '#B4C6BB',
-    fontSize: 13,
-    lineHeight: 19,
-    marginTop: 7,
-    marginBottom: 18,
+  artSparkle: {
+    position: 'absolute',
+    right: 51,
+    top: 18,
+    width: 22,
+    height: 22,
+    borderRadius: 8,
+    backgroundColor: colors.green,
+    alignItems: 'center',
+    justifyContent: 'center',
+    transform: [{ rotate: '9deg' }],
   },
-  learnMore: {
+  heroText: {
+    alignItems: 'flex-start',
+  },
+  heroKicker: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 7,
-    marginTop: 15,
+    marginBottom: 8,
   },
-  learnMoreText: {
-    flex: 1,
-    color: '#C9D9CF',
+  liveDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: colors.green,
+  },
+  heroKickerText: {
+    color: '#BED0C3',
+    fontSize: 9,
+    fontWeight: '800',
+    letterSpacing: 1.1,
+  },
+  heroTitle: {
+    color: colors.surface,
+    fontSize: 23,
+    fontWeight: '800',
+    letterSpacing: -0.7,
+  },
+  heroCopy: {
+    color: '#C4D2C9',
+    fontSize: 13,
+    lineHeight: 20,
+    marginTop: 6,
+    marginBottom: 18,
+    maxWidth: 280,
+  },
+  sectionHeading: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  viewAll: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 2,
+    paddingVertical: 6,
+  },
+  viewAllText: {
+    color: colors.greenDark,
     fontSize: 12,
-    fontWeight: '600',
+    fontWeight: '700',
   },
   statRow: {
     flexDirection: 'row',
@@ -227,10 +348,12 @@ const styles = StyleSheet.create({
   },
   statCard: {
     flex: 1,
-    minHeight: 123,
+    minHeight: 143,
     padding: 15,
-    borderRadius: 20,
+    borderRadius: 21,
     backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: '#ECEEE7',
   },
   statIcon: {
     width: 33,
@@ -242,7 +365,7 @@ const styles = StyleSheet.create({
   },
   statValue: {
     color: colors.ink,
-    fontSize: 23,
+    fontSize: 25,
     fontWeight: '900',
   },
   statLabel: {
@@ -250,51 +373,99 @@ const styles = StyleSheet.create({
     fontSize: 11,
     marginTop: 2,
   },
-  actionRow: {
-    minHeight: 76,
+  statFoot: {
+    borderTopWidth: 1,
+    borderTopColor: colors.line,
+    marginTop: 10,
+    paddingTop: 8,
+  },
+  statFootText: {
+    color: colors.greenDark,
+    fontSize: 9,
+    fontWeight: '700',
+  },
+  statFootWarm: {
+    color: '#A56C47',
+  },
+  actionCard: {
+    minHeight: 104,
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 12,
-    borderRadius: 19,
+    padding: 14,
+    borderRadius: 21,
     backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: '#ECEEE7',
   },
   actionIcon: {
     width: 42,
     height: 42,
-    borderRadius: 14,
-    backgroundColor: colors.green,
+    borderRadius: 15,
+    backgroundColor: colors.softGreen,
     alignItems: 'center',
     justifyContent: 'center',
   },
   actionCopy: {
     flex: 1,
-    marginLeft: 12,
+    marginLeft: 11,
+    marginRight: 7,
+  },
+  actionEyebrow: {
+    color: colors.greenDark,
+    fontSize: 8,
+    fontWeight: '800',
+    letterSpacing: 1,
+    marginBottom: 4,
   },
   actionTitle: {
     color: colors.ink,
-    fontSize: 14,
+    fontSize: 13,
+    lineHeight: 17,
     fontWeight: '800',
   },
   actionSubtitle: {
     color: colors.muted,
-    fontSize: 11,
-    marginTop: 4,
+    fontSize: 10,
+    lineHeight: 14,
+    marginTop: 3,
+  },
+  actionButton: {
+    width: 34,
+    height: 34,
+    borderRadius: 12,
+    backgroundColor: colors.green,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   notice: {
-    borderTopWidth: 1,
-    borderTopColor: colors.line,
-    marginTop: 28,
-    paddingTop: 17,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 11,
+    marginTop: 23,
+    padding: 15,
+    borderRadius: 19,
+    backgroundColor: '#EDF2E8',
+  },
+  noticeIcon: {
+    width: 30,
+    height: 30,
+    borderRadius: 11,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  noticeText: {
+    flex: 1,
   },
   noticeTitle: {
-    color: colors.ink,
-    fontSize: 12,
+    color: colors.greenDark,
+    fontSize: 11,
     fontWeight: '800',
   },
   noticeCopy: {
     color: colors.muted,
-    fontSize: 12,
-    lineHeight: 18,
-    marginTop: 5,
+    fontSize: 10,
+    lineHeight: 15,
+    marginTop: 4,
   },
 });

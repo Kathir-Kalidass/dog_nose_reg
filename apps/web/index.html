@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ed" />
+    <meta name="description" content="DogPrint — a thoughtful home for your dog's nose-print profile and lost-dog details." />
+    <title>DogPrint — A little more peace of mind</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" data-page="home" aria-label="DogPrint home">
+          <span class="brand-mark"><img src="./assets/favicon.svg" alt="" /></span>
+          <span class="brand-name">dogprint<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="workspace-label">YOUR WORKSPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button class="nav-item is-active" data-page="home" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">⌂</span><span>Overview</span>
+          </button>
+          <button class="nav-item" data-page="dogs">
+            <span class="nav-icon" aria-hidden="true">♧</span><span>My dogs</span>
+            <span class="nav-count" id="dog-count">0</span>
+          </button>
+          <button class="nav-item" data-page="scan">
+            <span class="nav-icon scan-nav-icon" aria-hidden="true">◎</span><span>Nose-print scan</span>
+          </button>
+          <button class="nav-item" data-page="reports">
+            <span class="nav-icon" aria-hidden="true">⌁</span><span>Lost dog reports</span>
+            <span class="nav-count" id="report-count">0</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <span class="note-sparkle" aria-hidden="true">✳</span>
+            <p>A little more peace of mind, one nose-print at a time.</p>
+            <span class="note-credit">MADE FOR THE ONES WHO GET US</span>
+          </div>
+          <button class="nav-item about-link" data-page="about">
+            <span class="nav-icon" aria-hidden="true">?</span><span>How DogPrint works</span>
+          </button>
+          <div class="account-row">
+            <div class="account-avatar">Y</div>
+            <div class="account-copy"><strong>Your account</strong><span>Private demo space</span></div>
+            <span class="account-menu" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-shell">
+        <header class="topbar">
+          <button class="mobile-menu" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+          <div class="breadcrumb"><span>WORKSPACE</span><b>/</b><strong id="breadcrumb-label">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="local-pill"><span></span> LOCAL DEMO</span>
+            <button class="help-button" data-page="about" aria-label="Learn how DogPrint works">?</button>
+            <div class="mini-avatar" aria-label="Your account">Y</div>
+          </div>
+        </header>
+
+        <div class="view-container" id="app" tabindex="-1"></div>
+        <footer class="app-footer">
+          <span><span class="footer-paw">✳</span> Made with care for every good dog.</span>
+          <span>Demo data stays in this browser · <button data-page="about">Privacy &amp; matching</button></span>
+        </footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
