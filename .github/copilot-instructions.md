@@ -1,6 +1,6 @@
 # Repository Status
 
-This is a monorepo. The Expo/React Native mobile app is in `apps/mobile/`; `apps/api/` and `apps/web/` define the backend and future website boundaries. ML training and evaluation belong in `ml/`. The API, website, and model pipeline are not implemented yet. Local dataset archives are under `dataset/` and intentionally ignored by Git.
+This is a monorepo. The Expo/React Native mobile app is in `apps/mobile/`; `apps/api/` contains the FastAPI registration, image-upload, and lost-dog reporting foundation, while `apps/web/` is the future website boundary. ML training and evaluation belong in `ml/`. The mobile app is not yet connected to the API; recognition inference and the website are not implemented. Local dataset archives in `dataset/` are intentionally ignored by Git.
 
 # Planned System
 
@@ -27,11 +27,11 @@ From the repository root:
 - Lint mobile app: `npm run mobile:lint`
 - Type-check mobile app: `npm run mobile:typecheck`
 
-There are no backend or ML test commands until those projects are implemented. Add focused test commands beside the relevant package scripts when they are introduced.
+For the API, run `cd apps/api && uv run pytest` and `uv run ruff check src tests`. There are no ML test commands until that project is implemented.
 
 # Repository Layout and Conventions
 
-- `README.md`: project placeholder; expand it from implemented functionality rather than copying a proposal verbatim.
+- `README.md`: project overview and current implementation status.
 - `apps/mobile/`: Expo Router screens in `src/app/`; keep reusable components, API clients, and state outside route files.
 - `apps/api/`: FastAPI REST service; keep ML inference behind a stable API rather than loading models in the mobile client.
 - `apps/web/`: future web portal, consuming the same API as mobile.
@@ -43,7 +43,7 @@ There are no backend or ML test commands until those projects are implemented. A
 # Working with This Repository
 
 - Keep planned architecture and implemented architecture separate. A missing implementation must not be described as a working feature.
-- Keep the initial backend as a clear API boundary for mobile, web, and the recognition pipeline; avoid introducing separate services before the single backend is working.
+- Keep the API as the shared boundary for mobile, web, and the recognition pipeline; its current registration/report endpoints have no authentication and must not be exposed with real owner or biometric data.
 - Use Expo Router file-based routing for mobile navigation. Expo camera previews must be stopped when the scanner route is not focused.
 - Any biometric or identity-matching implementation must preserve a clear distinction between nose detection/alignment, quality assessment, embedding generation, index/search, and unknown-identity handling.
 - Build evaluation splits by dog identity and keep validation identities/images isolated from training as required by the chosen open-set or closed-set protocol. Never tune a match threshold on the final test set.

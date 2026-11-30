@@ -5,7 +5,7 @@ Dog nose-print registration and identification project. The repository is a mono
 ## Project layout
 
 - `apps/mobile/`: React Native + Expo Android application.
-- `apps/api/`: FastAPI backend boundary for dog records, uploads, authentication, and recognition.
+- `apps/api/`: FastAPI backend for dog records, nose-image uploads, lost-dog reports, and sightings.
 - `apps/web/`: reserved for a future browser portal; it will consume the same API.
 - `ml/`: dataset audit, training, evaluation, and inference code.
 - `dataset/`, model weights, feature arrays, and training outputs are local-only and ignored by Git.
@@ -19,4 +19,4 @@ npm run mobile:start
 
 The mobile app is versioned independently in `apps/mobile/app.json`. Use `npm run mobile:lint` and `npm run mobile:typecheck` before committing app changes.
 
-The recognition backend/model are not implemented yet. Until a trained model and validated threshold are connected, the app must not claim a dog identity.
+The mobile screens currently use local session state and are not connected to the API. Recognition inference is not implemented: search and verification return an unavailable response until a trained model and validated threshold are connected. The API has no authentication and must not be exposed publicly with real owner or biometric data.
