@@ -1,0 +1,17 @@
+{
+  "name": "dogprint-ai",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/mobile"
+  ],
+  "dependencies": {
+    "react": "19.3.0"
+  },
+  "scripts": {
+    "mobile:start": "npm run start --workspace=@dogprint/mobile",
+    "mobile:android": "npm run android --workspace=@dogprint/mobile",
+    "mobile:lint": "npm run lint --workspace=@dogprint/mobile",
+    "mobile:typecheck": "npm run typecheck --workspace=@dogprint/mobile"
+  }
+}

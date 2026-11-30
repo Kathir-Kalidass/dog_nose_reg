@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "DogPrint AI",
+    "slug": "dogprint-ai",
+    "scheme": "dogprint",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.dogprintai.mobile",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.dogprintai.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#F4F2EA",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "DogPrint AI uses the camera to scan dog nose prints.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose a dog nose image to register or identify a dog.",
+          "cameraPermission": "Capture a dog nose image.",
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

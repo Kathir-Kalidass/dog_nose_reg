@@ -40,6 +40,9 @@ node_modules/
 android/app/build/
 ios/Pods/
 ios/build/
+**/android/app/build/
+**/ios/Pods/
+**/ios/build/
 .env
 .env.*
 !.env.example
@@ -70,7 +73,7 @@ ios/build/
 *.npy
 *.npz
 
-# External research papers kept locally; retain project submissions in docs/
+# Keep selected research papers and identity-bearing project submissions local.
 /docs/114-Dognose-printrecognitionbasedontheshapeandspatialfeaturesofscales (1).pdf
 /docs/Advancing_Pet_Biometric_Identification_A_State-of-the-Art_Unified_Framework_for_Dogs_and_Cats.pdf
 /docs/BAse_paper.pdf
@@ -79,3 +82,9 @@ ios/build/
 /docs/Dog_Nose-Print_Identification_Using_Deep_Neural_Networks.pdf
 /docs/Dog_Noseprint_Identification_Algorithm.pdf
 /docs/CSE_Team_Synopsis_Review0_Final.docx
+/docs/AI dog nose-print project synopsis form.pdf
+/docs/CSE_17_Review0_Synopsis.pdf
+/docs/Dog_NosePrint_Review.pptx
+/docs/FYP_Team_17.pdf
+/docs/FYP_Team_17.pptx
+/docs/One-page canine biometric project synopsis.pdf
