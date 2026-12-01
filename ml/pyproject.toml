@@ -1,0 +1,25 @@
+[project]
+name = "dog-nose-ml"
+version = "0.1.0"
+description = "Training and evaluation pipeline for dog nose-print embeddings"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=1.26,<3",
+    "Pillow>=10,<12",
+    "torch>=2.5,<3",
+    "torchvision>=0.20,<1",
+    "timm>=1.0,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<9",
+]
+deploy = [
+    "onnx>=1.16,<2",
+    "onnxruntime>=1.20,<2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["ml"]
